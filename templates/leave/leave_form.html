@@ -1,0 +1,46 @@
+{% extends "leave/base.html" %}
+{% block content %}
+<div class="card shadow-sm border-0 p-4 mx-auto" style="max-width:600px;">
+  <h3 class="mb-4 text-center">Request Leave</h3>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {# Show non-field errors #}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">
+        {% for error in form.non_field_errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {# Loop through fields for individual styling #}
+    {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label fw-bold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+          <div class="text-danger small mt-1">
+            {% for error in field.errors %}
+              {{ error }}<br>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="d-flex justify-content-between">
+      <button type="submit" class="btn btn-primary">Submit</button>
+      <a href="{% url 'leave-list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Add 'form-control' class to all input fields dynamically (if not already)
+  document.querySelectorAll('input, textarea').forEach(el => {
+    if (!el.classList.contains('form-control')) el.classList.add('form-control');
+  });
+</script>
+{% endblock %}

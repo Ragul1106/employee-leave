@@ -1,0 +1,94 @@
+{% extends "leave/base.html" %}
+{% block content %}
+<h2 class="mb-4 text-center">Dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <!-- Total Requests -->
+  <div class="col-12 col-sm-6 col-md-3">
+    <a href="{% url 'leave-list' %}" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100 hover-card">
+        <div class="card-body bg-primary text-white">
+          <h5>Total Requests</h5>
+          <h3>{{ total }}</h3>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Approved -->
+  <div class="col-12 col-sm-6 col-md-3">
+    <a href="{% url 'leave-list' %}?status=Approved" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100 hover-card">
+        <div class="card-body bg-success text-white">
+          <h5>Approved</h5>
+          <h3>{{ approved }}</h3>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Rejected -->
+  <div class="col-12 col-sm-6 col-md-3">
+    <a href="{% url 'leave-list' %}?status=Rejected" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100 hover-card">
+        <div class="card-body bg-danger text-white">
+          <h5>Rejected</h5>
+          <h3>{{ rejected }}</h3>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Pending -->
+  <div class="col-12 col-sm-6 col-md-3">
+    <a href="{% url 'leave-list' %}?status=Pending" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100 hover-card">
+        <div class="card-body bg-warning text-dark">
+          <h5>Pending</h5>
+          <h3>{{ pending }}</h3>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Leave Status Chart -->
+<div class="card shadow-sm bg-white p-3 mt-4">
+  <h4 class="mb-3 text-center">Leave Status Chart</h4>
+  <div class="chart-container" style="max-width:400px; margin:auto; height:300px;">
+    <canvas id="leaveChart"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('leaveChart').getContext('2d');
+const leaveChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Approved', 'Rejected', 'Pending'],
+        datasets: [{
+            data: [{{ approved }}, {{ rejected }}, {{ pending }}],
+            backgroundColor: ['#28a745', '#dc3545', '#ffc107'],
+            borderWidth: 1,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+</script>
+
+<style>
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+</style>
+
+{% endblock %}
